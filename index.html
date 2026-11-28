@@ -189,7 +189,9 @@ section{display:flex;flex-direction:column;gap:16px}
 .only body{padding:0;background:transparent}
 .only .story,.only .hint,.only .reset{display:none}
 .only .wrap{display:block;padding:0;margin:0;max-width:none}
-.only .phone{box-shadow:none}
+.only .phone{box-shadow:none;transform:none!important}
+.only .phone-scale{width:376px!important;height:816px!important}
+.only,.only body{overflow:hidden}
 .only .view,.only .sheet,.only .scrim{transition:none}
 .toast{position:absolute;left:20px;right:20px;bottom:110px;background:#1C1820;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
