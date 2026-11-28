@@ -1,0 +1,286 @@
+<meta charset="utf-8">
+<title>Saturday Look</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
+<style>
+/* Layout: case-study narrative on the left, a live 360×800 phone pinned on the right; stacks on narrow screens */
+:root{
+  --bg:#F7F4F2; --surface:#FFFFFF; --ink:#1E1A22; --muted:#5E5664; --line:#E3DCDD;
+  --wine:#6B1E3A; --wine-soft:#F3E6EA; --gold:#B8862E;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16131A; --surface:#201C25; --ink:#F1ECEF; --muted:#ABA2AE; --line:#342E3A;
+  --wine:#E58BA8; --wine-soft:#3A2230; --gold:#E2B25A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16131A; --surface:#201C25; --ink:#F1ECEF; --muted:#ABA2AE; --line:#342E3A;
+  --wine:#E58BA8; --wine-soft:#3A2230; --gold:#E2B25A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;padding-block:48px 80px}
+@media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);gap:32px}.stage{order:-1}}
+.story{min-width:0;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.08}
+h2{font-size:1.65rem;line-height:1.2}
+h3{font-size:1.15rem;font-family:var(--body);font-weight:700;letter-spacing:0}
+p{margin:0;max-width:64ch}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+section{display:flex;flex-direction:column;gap:16px}
+.lede{font-size:1.15rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.persona{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.persona .av{width:64px;height:64px;border-radius:50%;background:var(--wine-soft);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:var(--wine)}
+.persona ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--wine-soft);color:var(--wine);vertical-align:middle}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:2px;counter-reset:s}
+.steps button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 14px;border-radius:10px;width:100%;box-sizing:border-box}
+.steps button:hover,.steps button:focus-visible{background:var(--surface)}
+.steps button:focus-visible{outline:2px solid var(--wine)}
+.steps button[aria-current="true"]{background:var(--wine-soft)}
+.steps .n{font-variant-numeric:tabular-nums;color:var(--wine);font-weight:700}
+.steps .where{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.steps b{display:block}
+.steps span.d{color:var(--muted);font-size:.92rem}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 18px;display:grid;gap:6px}
+.qa{display:grid;gap:22px}
+.qa div{display:grid;gap:6px}
+.qa .q{font-weight:700}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ideas div{border:1px dashed var(--line);border-radius:12px;padding:16px;display:grid;gap:6px}
+.stage{position:relative}
+.stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.hint{font-size:.85rem;color:var(--muted);text-align:center}
+.reset{all:unset;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--wine);padding:4px 8px;border-radius:6px}
+.reset:focus-visible{outline:2px solid var(--wine)}
+
+/* ---------- Phone (fixed product palette, independent of page theme) ---------- */
+.phone-scale{width:376px;height:816px;max-width:100%}
+.phone{--p-bg:#FBF8F6;--p-ink:#1C1820;--p-mut:#6A6170;--p-line:#E7E0E2;--p-wine:#6B1E3A;--p-wine2:#8A2A4C;--p-soft:#F4E9ED;--p-gold:#B8862E;--p-ok:#2F6B4F;
+  width:376px;height:816px;border-radius:44px;background:#0E0C10;padding:8px;box-shadow:0 30px 60px -30px rgba(30,20,30,.45);transform-origin:top left;color-scheme:light}
+.screen{position:relative;width:360px;height:800px;border-radius:36px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(24px);transition:opacity .28s ease,transform .28s ease}
+.view.on{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){.view{transition:none}}
+.sbar{height:36px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.sbar i{font-style:normal;letter-spacing:2px}
+.appbar{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}
+.appbar h4{margin:0;font-size:16px;font-weight:700;flex:1}
+.ib{all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--p-ink)}
+.ib:focus-visible,.btn:focus-visible,.chip:focus-visible,.lnk:focus-visible,.size:focus-visible{outline:2px solid var(--p-wine);outline-offset:2px}
+.body{flex:1;overflow-y:auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:18px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.foot{flex:none;padding:12px 20px 22px;display:grid;gap:8px;background:var(--p-bg);border-top:1px solid var(--p-line)}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;background:var(--p-wine);color:#fff;text-align:center}
+.btn:hover{background:var(--p-wine2)}
+.btn.ghost{background:transparent;color:var(--p-wine);border:1.5px solid var(--p-wine)}
+.btn.ghost:hover{background:var(--p-soft)}
+.lnk{all:unset;cursor:pointer;color:var(--p-wine);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.cap{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p-mut)}
+.t-mut{color:var(--p-mut)}
+.card{background:#fff;border:1px solid var(--p-line);border-radius:16px;padding:14px}
+
+/* Lock screen */
+#v-lock{color:#fff;background:#1B1424}
+#v-lock .art{position:absolute;inset:0}
+#v-lock .art svg{width:100%;height:100%;display:block}
+#v-lock .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,20,.55) 0%,rgba(15,10,20,0) 26%,rgba(15,10,20,0) 52%,rgba(15,10,20,.82) 80%)}
+#v-lock .top{position:relative;text-align:center;padding-top:4px}
+#v-lock .clock{font-family:var(--body);font-weight:500;font-size:78px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#v-lock .date{font-size:15px;font-weight:500;opacity:.92;margin-top:6px}
+#v-lock .bottom{position:absolute;left:0;right:0;bottom:0;padding:0 22px 26px;display:flex;flex-direction:column;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);align-self:flex-start}
+#v-lock .line{font-family:var(--display);font-size:25px;line-height:1.2;font-weight:500}
+#v-lock .line em{font-style:italic}
+#v-lock .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#v-lock .see{all:unset;cursor:pointer;height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#1C1820;font-weight:700;display:flex;align-items:center;gap:8px}
+#v-lock .see:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dots{display:flex;gap:6px}.dots span{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45)}.dots span.on{width:18px;background:#fff}
+#v-lock .hide{all:unset;cursor:pointer;position:absolute;top:150px;right:16px;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+#v-lock .hide:focus-visible{outline:2px solid #fff}
+#v-lock .swipe{text-align:center;font-size:12px;opacity:.75}
+.unlock{position:absolute;inset:0;background:rgba(14,10,18,.7);display:grid;place-items:center;color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.unlock.on{opacity:1}
+.unlock div{display:grid;gap:10px;justify-items:center}
+
+/* Look */
+.hero{position:relative;border-radius:20px;overflow:hidden;height:390px;flex:none;background:#2A2030}
+.hero > svg{width:100%;height:100%;display:block}
+.badge svg{flex:none}
+.badge{position:absolute;left:12px;top:12px;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#1C1820;display:flex;gap:6px;align-items:center}
+.badge.r{left:auto;right:12px;cursor:pointer;border:0;font-family:inherit}
+.occasion{display:grid;gap:2px}
+.occasion b{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+.chip{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;border:1.5px solid var(--p-line);background:#fff;font-size:13.5px;font-weight:600}
+.chip .sw{width:28px;height:28px;border-radius:14px;box-shadow:inset 0 -5px 0 var(--b,#C9A04A)}
+.chip[aria-pressed="true"]{border-color:var(--p-wine);background:var(--p-soft)}
+.prod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.prod .th{width:64px;height:64px;border-radius:12px;background:#EFE8EA;display:grid;place-items:center;overflow:hidden}
+.prod .th svg{width:56px;height:56px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.new{font-size:11px;font-weight:700;color:var(--p-wine);background:var(--p-soft);padding:2px 7px;border-radius:99px}
+.fb{display:flex;gap:8px}
+.fb button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:13.5px;font-weight:600;padding:10px;border-radius:12px;border:1px solid var(--p-line);background:#fff}
+.fb button[aria-pressed="true"]{border-color:var(--p-wine);color:var(--p-wine)}
+
+/* Fit */
+.sizes{display:flex;gap:8px}
+.size{all:unset;cursor:pointer;flex:1;height:48px;border-radius:12px;border:1.5px solid var(--p-line);display:grid;place-items:center;font-weight:700;background:#fff;position:relative}
+.size[aria-pressed="true"]{border-color:var(--p-wine);background:var(--p-soft);color:var(--p-wine)}
+.size small{position:absolute;top:-9px;font-size:10px;background:var(--p-ok);color:#fff;padding:1px 6px;border-radius:99px}
+.fitrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--p-line)}
+.fitrow:first-child{border-top:0;padding-top:0}
+.dot{width:12px;height:12px;border-radius:6px;margin-top:5px}
+.honest{background:#F1F6F3;border:1px solid #D3E4DA;border-radius:14px;padding:14px;display:grid;gap:4px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare figure{margin:0;border-radius:14px;overflow:hidden;background:#2A2030;height:200px;position:relative}
+.compare svg{width:100%;height:100%}
+.compare figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:99px}
+
+/* Ask */
+.sharecard{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--p-line)}
+.sharecard .img{height:250px;background:#2A2030}
+.sharecard .img svg{width:100%;height:100%}
+.sharecard .tx{padding:12px 14px;display:grid;gap:2px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;padding:10px 12px;border-radius:16px;font-size:14.5px}
+.bub.me{align-self:flex-end;background:var(--p-wine);color:#fff;border-bottom-right-radius:4px}
+.bub.her{align-self:flex-start;background:#fff;border:1px solid var(--p-line);border-bottom-left-radius:4px}
+.typing{font-size:13px;color:var(--p-mut)}
+
+/* Checkout */
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:start}
+.kv dt{color:var(--p-mut);font-size:13.5px}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.radio{display:grid;gap:8px}
+.radio label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--p-line);border-radius:14px;background:#fff;cursor:pointer;font-weight:600}
+.radio input{accent-color:var(--p-wine);width:18px;height:18px;margin:0}
+.radio label:has(input:checked){border-color:var(--p-wine);background:var(--p-soft)}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.deliv{display:flex;gap:10px;align-items:center;background:#F1F6F3;border-radius:14px;padding:12px 14px;color:#1F4A36;font-weight:600}
+
+/* Done */
+.done{align-items:center;text-align:center}
+.tick{width:72px;height:72px;border-radius:36px;background:#E3F0E8;display:grid;place-items:center;margin-top:24px}
+.mini{width:150px;height:300px;border-radius:22px;overflow:hidden;border:5px solid #1C1820;position:relative}
+.mini svg{width:100%;height:100%}
+
+/* Sheets */
+.scrim{position:absolute;inset:0;background:rgba(20,14,24,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--p-bg);border-radius:24px 24px 0 0;padding:10px 20px 26px;transform:translateY(105%);transition:transform .26s ease;z-index:21;display:flex;flex-direction:column;gap:14px;max-height:88%;overflow-y:auto}
+.sheet.on{transform:none}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+.grab{width:40px;height:4px;border-radius:2px;background:#D8CFD3;align-self:center}
+.sheet h5{margin:0;font-family:var(--display);font-size:22px;font-weight:600}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--p-line)}
+.sw-t{all:unset;cursor:pointer;width:48px;height:28px;border-radius:14px;background:#CFC6CB;position:relative;transition:background .2s}
+.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:transform .2s}
+.sw-t[aria-checked="true"]{background:var(--p-ok)}
+.sw-t[aria-checked="true"]::after{transform:translateX(20px)}
+.sw-t:focus-visible{outline:2px solid var(--p-wine);outline-offset:2px}
+.opt{all:unset;cursor:pointer;display:block;padding:14px;border:1.5px solid var(--p-line);border-radius:14px;background:#fff;font-weight:600}
+.opt span{display:block;font-weight:400;color:var(--p-mut);font-size:13.5px}
+.only body{padding:0;background:transparent}
+.only .story,.only .hint,.only .reset{display:none}
+.only .wrap{display:block;padding:0;margin:0;max-width:none}
+.only .phone{box-shadow:none}
+.only .view,.only .sheet,.only .scrim{transition:none}
+.toast{position:absolute;left:20px;right:20px;bottom:110px;background:#1C1820;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+</style>
+
+<div class="wrap">
+  <main class="story">
+    <header style="display:grid;gap:14px">
+      <span class="eyebrow">Glance design exercise · AI stylist on the lock screen</span>
+      <h1>Ma's Saturday look</h1>
+      <p class="lede">A lock-screen stylist built for my mother. She sees herself in a look for her niece's sangeet, made mostly from sarees she already owns, and buys the one new piece before Saturday.</p>
+    </header>
+
+    <section>
+      <span class="eyebrow">Who it's for</span>
+      <div class="persona">
+        <div class="av" aria-hidden="true">S</div>
+        <div style="display:grid;gap:6px;min-width:0">
+          <h3>Sunita, 56, Jaipur <span class="tag">placeholder: swap in your real person</span></h3>
+          <p class="muted">Retired schoolteacher. Owns a cupboard full of good sarees and rarely buys anything new for herself. Uses a mid-range Android phone with large text turned on.</p>
+          <ul>
+            <li><b>Nobody in the pictures looks like her.</b> Every model is 25 and a size S, so she can't tell what a piece will look like on her.</li>
+            <li><b>Online sizes have burned her.</b> She has had two returns this year, and returns mean waiting at home for a pickup.</li>
+            <li><b>She won't buy without her daughter's yes.</b> Every purchase goes through WhatsApp first.</li>
+            <li><b>Spending on herself feels indulgent.</b> She'd rather make what she owns feel new.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">The moment</span>
+      <h2>A winter sangeet, and a saree she already loves</h2>
+      <p>Her niece Neha's sangeet is on Saturday evening, outdoors, and it will be around 14°C. She has already decided on her green Banarasi. What she doesn't have is something warm that won't hide it under a cardigan. So the stylist doesn't sell her a new outfit. It suggests one new piece, a short navy velvet jacket, and shows it on her with the saree she already picked. This combines two starting points from the brief: <i>a plan on the calendar</i> and <i>what's already in the wardrobe</i>.</p>
+    </section>
+
+    <section>
+      <span class="eyebrow">The flow</span>
+      <h2>From the first glance to the purchase</h2>
+      <p class="muted">Click a step to jump the phone there, or tap through the prototype itself.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section>
+      <span class="eyebrow">Decisions</span>
+      <h2>What I decided and why</h2>
+      <div class="note">
+        <h3>Lock screen: one image, one idea, one action</h3>
+        <p>The image is her, so recognition does the work in two seconds. The single line names her own saree and the occasion, never a product. There are no price, size or brand on the lock screen, because people nearby can see it and those details aren't anyone else's business. The only action is "See it on me". Swiping shows two alternatives, and the eye button hides the stylist for the day.</p>
+      </div>
+      <div class="note">
+        <h3>App: the new thing is the smallest thing on screen</h3>
+        <p>The look screen leads with her sarees, marked "Yours", and puts the jacket second. That answers her real question ("does this go with what I have?") and her guilt about spending. Swapping the saree re-renders the look and shows how many of her outfits the jacket works with. That number is the value argument, and a discount wouldn't be.</p>
+      </div>
+      <div class="note">
+        <h3>Fit before checkout, every time</h3>
+        <p>Size is the reason she returns things, so the fit check is a required step and not a link. The app recommends a size from her own measurements and says plainly where the real jacket will differ from the picture. The picture is drawn at true size and is never slimmed.</p>
+      </div>
+      <div class="note">
+        <h3>Asking Riya is part of buying, not a share button</h3>
+        <p>Her daughter's approval is the real final step, so the flow builds it in. She sends a clean card with the look and one question. When Riya replies, the reply appears right above the Buy button. Delivery is promised for the day before the sangeet, or the stylist wouldn't have suggested it.</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">Positions on the four questions</span>
+      <div class="qa">
+        <div><span class="q">Why hand over a photo, and what makes it feel safe?</span><p>Because "on someone 30 years younger" is exactly her problem, and her own photo is the only fix. It feels safe when she can see the photo being used, knows it's used for nothing else, and can delete it in one tap. "Your photo" is reachable from every look, not buried in settings.</p></div>
+        <div><span class="q">What if it doesn't look like her, or flatters her?</span><p>Flattery is the bigger risk, because it turns into a return and lost trust. Looks are rendered at her real measurements, and the fit step shows where the real garment will differ. "Doesn't look like me?" is always available and asks what's off (face, body, skin tone) instead of only asking for a new photo.</p></div>
+        <div><span class="q">What's okay on a lock screen anyone can see?</span><p>Her image and the occasion, and nothing that reads as a body or a bill: no size, no price, no measurements. She decides, and she can switch to "outfit only", which shows the clothes without her. That choice is offered in the first week, not just at setup, because that's when she's had the phone on the table in front of people.</p></div>
+        <div><span class="q">How does it learn taste without sameness?</span><p>Taste is anchored to what she owns and keeps choosing, not to clicks. One look in three is a labelled stretch ("something different for you"). Feedback asks what was wrong ("not this colour", "not for me"), so a single dislike doesn't shut out a whole category.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">More ideas · optional, rough</span>
+      <div class="ideas">
+        <div><h3>The first cold morning</h3><p class="muted">"Your grey shawl with the maroon suit." The stylist restyles only what she owns, with nothing to buy. It builds trust before it ever sells.</p></div>
+        <div><h3>Wedding-season planner</h3><p class="muted">Five functions in December. One screen plans all five outfits so nothing repeats in front of the same relatives.</p></div>
+        <div><h3>Riya styles Ma</h3><p class="muted">The daughter suggests a look from her own phone, and it appears on Ma's lock screen as "Riya picked this for you".</p></div>
+      </div>
+      <p class="muted" style="font-size:.9rem">The looks in this prototype are illustrated stand-ins for the generated images, which would come from her own photo.</p>
+    </section>
+  </main>
+
+  <aside class="stage" aria-label="Clickable prototype">
+    <div class="stick">
+      <div class="phone-scale" id="scaleBox"><div class="phone" id="phone"><div class="screen" id="screen"></div></div></div>
+      <p class="hint" id="hint">Tap “See it on me” to start.</p>
+      <button class="reset" id="reset" type="button">Restart from the lock screen</button>
+    </div>
+  </aside>
+</div>
+<script src="app.js" charset="utf-8"></script>
