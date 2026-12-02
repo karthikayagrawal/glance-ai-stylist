@@ -1,6 +1,10 @@
 <meta charset="utf-8">
 <title>Saturday Look</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Glance design exercise: a lock-screen AI stylist for a mother's winter sangeet. Clickable prototype and case study.">
+<meta property="og:title" content="Ma's Saturday look">
+<meta property="og:description" content="A lock-screen AI stylist, from the first glance to the purchase. Clickable prototype and case study for the Glance design exercise.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
 <style>
@@ -99,7 +103,7 @@ section{display:flex;flex-direction:column;gap:16px}
 #v-lock .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #v-lock .see{all:unset;cursor:pointer;height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#1C1820;font-weight:700;display:flex;align-items:center;gap:8px}
 #v-lock .see:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.dots{display:flex;gap:6px}.dots span{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45)}.dots span.on{width:18px;background:#fff}
+.dots{display:flex;gap:2px}.dots button{all:unset;cursor:pointer;padding:8px 3px}.dots button::before{content:"";display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .2s}.dots button.on::before{width:18px;background:#fff}.dots button:focus-visible{outline:2px solid #fff;border-radius:4px}
 #v-lock .hide{all:unset;cursor:pointer;position:absolute;top:150px;right:16px;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center}
 #v-lock .hide:focus-visible{outline:2px solid #fff}
 #v-lock .swipe{text-align:center;font-size:12px;opacity:.75}
@@ -210,7 +214,7 @@ section{display:flex;flex-direction:column;gap:16px}
       <div class="persona">
         <div class="av" aria-hidden="true">S</div>
         <div style="display:grid;gap:6px;min-width:0">
-          <h3>Sunita, 56, Jaipur <span class="tag">placeholder: swap in your real person</span></h3>
+          <h3>Sunita, 56, Jaipur</h3>
           <p class="muted">Retired schoolteacher. Owns a cupboard full of good sarees and rarely buys anything new for herself. Uses a mid-range Android phone with large text turned on.</p>
           <ul>
             <li><b>Nobody in the pictures looks like her.</b> Every model is 25 and a size S, so she can't tell what a piece will look like on her.</li>
@@ -240,7 +244,7 @@ section{display:flex;flex-direction:column;gap:16px}
       <h2>What I decided and why</h2>
       <div class="note">
         <h3>Lock screen: one image, one idea, one action</h3>
-        <p>The image is her, so recognition does the work in two seconds. The single line names her own saree and the occasion, never a product. There are no price, size or brand on the lock screen, because people nearby can see it and those details aren't anyone else's business. The only action is "See it on me". Swiping shows two alternatives, and the eye button hides the stylist for the day.</p>
+        <p>The image is her, so recognition does the work in two seconds. The single line names her own saree and the occasion, never a product. There are no price, size or brand on the lock screen, because people nearby can see it and those details aren't anyone else's business. The only action is "See it on me". Swiping shows two more looks: the same jacket with another of her sarees, and a labelled stretch in a colour she doesn't usually pick. The eye button hides the stylist for the day.</p>
       </div>
       <div class="note">
         <h3>App: the new thing is the smallest thing on screen</h3>
@@ -257,12 +261,23 @@ section{display:flex;flex-direction:column;gap:16px}
     </section>
 
     <section>
+      <span class="eyebrow">What I chose not to do</span>
+      <h2>The tempting options I turned down</h2>
+      <div class="qa">
+        <div><span class="q">Sell her a whole new outfit</span><p>A bigger basket, but it fights her instinct to rewear and makes the look feel like an ad. One piece that works with three sarees she owns is an easier yes, and a reason to trust the next suggestion.</p></div>
+        <div><span class="q">Show the price on the lock screen</span><p>It would qualify her faster, but on a screen her neighbours can see, a price turns her image into a bill. Price appears one tap later, in private.</p></div>
+        <div><span class="q">Default to the most flattering render</span><p>It would win the first two seconds and lose the sale at the door. Her trust in the image is the product, so it's drawn at her real size.</p></div>
+        <div><span class="q">Share straight to the family group</span><p>She wants one opinion, not twelve. Sharing goes to one person, and that person sees the look, never her photo or measurements.</p></div>
+      </div>
+    </section>
+
+    <section>
       <span class="eyebrow">Positions on the four questions</span>
       <div class="qa">
         <div><span class="q">Why hand over a photo, and what makes it feel safe?</span><p>Because "on someone 30 years younger" is exactly her problem, and her own photo is the only fix. It feels safe when she can see the photo being used, knows it's used for nothing else, and can delete it in one tap. "Your photo" is reachable from every look, not buried in settings.</p></div>
         <div><span class="q">What if it doesn't look like her, or flatters her?</span><p>Flattery is the bigger risk, because it turns into a return and lost trust. Looks are rendered at her real measurements, and the fit step shows where the real garment will differ. "Doesn't look like me?" is always available and asks what's off (face, body, skin tone) instead of only asking for a new photo.</p></div>
         <div><span class="q">What's okay on a lock screen anyone can see?</span><p>Her image and the occasion, and nothing that reads as a body or a bill: no size, no price, no measurements. She decides, and she can switch to "outfit only", which shows the clothes without her. That choice is offered in the first week, not just at setup, because that's when she's had the phone on the table in front of people.</p></div>
-        <div><span class="q">How does it learn taste without sameness?</span><p>Taste is anchored to what she owns and keeps choosing, not to clicks. One look in three is a labelled stretch ("something different for you"). Feedback asks what was wrong ("not this colour", "not for me"), so a single dislike doesn't shut out a whole category.</p></div>
+        <div><span class="q">How does it learn taste without sameness?</span><p>Taste is anchored to what she owns and keeps choosing, not to clicks. One look in three is a labelled stretch ("something different for you"). Swipe to the third look on the lock screen to see it. Feedback asks what was wrong ("not this colour", "not for me"), so a single dislike doesn't shut out a whole category.</p></div>
       </div>
     </section>
 
@@ -275,6 +290,11 @@ section{display:flex;flex-direction:column;gap:16px}
       </div>
       <p class="muted" style="font-size:.9rem">The looks in this prototype are illustrated stand-ins for the generated images, which would come from her own photo.</p>
     </section>
+
+    <footer class="muted" style="font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--line);padding-top:20px">
+      <span>Karthikay Agrawal · Glance product design exercise, 2026</span>
+      <a href="https://github.com/karthikayagrawal/glance-ai-stylist" style="color:var(--wine)">Source on GitHub</a>
+    </footer>
   </main>
 
   <aside class="stage" aria-label="Clickable prototype">

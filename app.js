@@ -5,8 +5,24 @@
     { id: "ivory", name: "Ivory Chanderi", short: "ivory Chanderi", body: "#E9DFCB", deep: "#D2C4A8", border: "#B8862E" },
     { id: "maroon", name: "Maroon silk", short: "maroon silk", body: "#7A1F2B", deep: "#5A141E", border: "#D2A54E" }
   ];
-  const JACKET = { name: "Navy velvet jacket, zari border", maker: "Kaarigar Studio", price: 3290 };
-  const S = { saree: 0, size: "L", lockShowMe: true, sent: false, replied: false, fb: null, view: "lock" };
+  const COLOURS = {
+    navy: { name: "Navy", g: ["#2B3A5E", "#1A2440", "#24314F"] },
+    rust: { name: "Rust", g: ["#A64B2C", "#7A3220", "#93402A"] }
+  };
+  const S = { saree: 0, jacket: "navy", look: 0, size: "L", lockShowMe: true, sent: false, replied: false, fb: null, view: "lock" };
+  const JACKET = {
+    get name() { return COLOURS[S.jacket].name + " velvet jacket, zari border"; },
+    maker: "Kaarigar Studio", price: 3290
+  };
+  // Three looks on the lock screen: the pick, a variation, and a labelled stretch
+  const LOOKS = [
+    { saree: 0, jacket: "navy", pill: "Stylist · for Saturday", line: "Your green Banarasi, <em>warm enough</em> for Neha's sangeet." },
+    { saree: 2, jacket: "navy", pill: "Stylist · for Saturday", line: "Or your maroon silk, with the <em>same</em> jacket." },
+    { saree: 1, jacket: "rust", pill: "Something different for you", line: "Rust with your ivory Chanderi. <em>Brighter</em> than you usually pick." }
+  ];
+  function setLook(i) { S.look = (i + LOOKS.length) % LOOKS.length; S.saree = LOOKS[S.look].saree; S.jacket = LOOKS[S.look].jacket; }
+  const velDefs = () => Object.entries(COLOURS).map(([k, c]) =>
+    `<linearGradient id="vel-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.g[0]}"/><stop offset=".55" stop-color="${c.g[1]}"/><stop offset="1" stop-color="${c.g[2]}"/></linearGradient>`).join("");
   const rupee = n => "₹" + n.toLocaleString("en-IN");
 
   // ---------- Illustration (stand-in for the generated photo of her) ----------
@@ -14,10 +30,10 @@
     const o = op || 1;
     return `
       <g opacity="${o}">
-        <path d="M100 158 L80 252 L97 257 L114 194Z" fill="url(#vel)"/>
-        <path d="M200 158 L220 252 L203 257 L186 194Z" fill="url(#vel)"/>
-        <path d="M98 157 Q118 145 139 145 L145 250 L95 244Z" fill="url(#vel)"/>
-        <path d="M202 157 Q182 145 161 145 L155 250 L205 244Z" fill="url(#vel)"/>
+        <path d="M100 158 L80 252 L97 257 L114 194Z" fill="url(#vel-${S.jacket})"/>
+        <path d="M200 158 L220 252 L203 257 L186 194Z" fill="url(#vel-${S.jacket})"/>
+        <path d="M98 157 Q118 145 139 145 L145 250 L95 244Z" fill="url(#vel-${S.jacket})"/>
+        <path d="M202 157 Q182 145 161 145 L155 250 L205 244Z" fill="url(#vel-${S.jacket})"/>
         <path d="M139 145 L145 250 M161 145 L155 250 M95 244 L145 250 M205 244 L155 250" stroke="#D9AE57" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>
         <path d="M80 252 L97 257 M220 252 L203 257" stroke="#D9AE57" stroke-width="3" fill="none"/>
       </g>`;
@@ -49,10 +65,10 @@
       <path d="M143 113 Q150 118 157 113" stroke="#7A3B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
       <circle cx="121" cy="104" r="3" fill="#D9AE57"/><circle cx="179" cy="104" r="3" fill="#D9AE57"/>` : "";
     return `
-    <svg viewBox="0 ${-o.sky} 300 ${440 + o.sky}" preserveAspectRatio="${o.top ? "xMidYMin" : "xMidYMax"} slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Sunita in her ${s.name} saree${o.jacket ? " with the navy velvet jacket" : ""}">
+    <svg viewBox="0 ${-o.sky} 300 ${440 + o.sky}" preserveAspectRatio="${o.top ? "xMidYMin" : "xMidYMax"} slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Sunita in her ${s.name} saree${o.jacket ? " with the ${COLOURS[S.jacket].name.toLowerCase()} velvet jacket" : ""}">
       <defs>
         <linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b2}"/></linearGradient>
-        <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A5E"/><stop offset=".55" stop-color="#1A2440"/><stop offset="1" stop-color="#24314F"/></linearGradient>
+        ${velDefs()}
         <linearGradient id="sr${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${s.deep}"/><stop offset=".5" stop-color="${s.body}"/><stop offset="1" stop-color="${s.deep}"/></linearGradient>
       </defs>
       <rect y="${-o.sky}" width="300" height="${440 + o.sky}" fill="url(#bg${uid})"/>
@@ -72,8 +88,8 @@
     </svg>`;
   }
   function jacketOnly(bg) {
-    return `<svg viewBox="60 120 180 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Navy velvet jacket">
-      <defs><linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A5E"/><stop offset=".55" stop-color="#1A2440"/><stop offset="1" stop-color="#24314F"/></linearGradient></defs>
+    return `<svg viewBox="60 120 180 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${COLOURS[S.jacket].name} velvet jacket">
+      <defs>${velDefs()}</defs>
       ${bg ? `<rect x="60" y="120" width="180" height="160" fill="${bg}"/>` : ""}
       ${jacketPaths()}</svg>`;
   }
@@ -81,7 +97,7 @@
     if (S.lockShowMe) return figure(S.saree, { bg: "dusk", sky: 150 });
     return `<svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outfit only: saree and jacket laid flat">
       <defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A45"/><stop offset="1" stop-color="#1B1424"/></linearGradient>
-      <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A5E"/><stop offset=".55" stop-color="#1A2440"/><stop offset="1" stop-color="#24314F"/></linearGradient></defs>
+      ${velDefs()}</defs>
       <rect width="300" height="440" fill="url(#lb)"/>
       <rect x="40" y="150" width="220" height="150" rx="10" fill="${SAREES[S.saree].body}" transform="rotate(-6 150 225)"/>
       <rect x="40" y="280" width="220" height="16" fill="${SAREES[S.saree].border}" transform="rotate(-6 150 225)"/>
@@ -111,13 +127,13 @@
     <div class="top"><div class="clock">8:10</div><div class="date">Thursday, 26 November</div></div>
     <button class="hide" data-act="hideLock" aria-label="Hide stylist from lock screen today">${I.eye}</button>
     <div class="bottom">
-      <span class="pill">${I.spark} Stylist · for Saturday</span>
-      <div class="line">${S.lockShowMe ? "Your " + SAREES[S.saree].short + ", <em>warm enough</em> for Neha's sangeet." : "Something warm for Neha's sangeet, over a saree you own."}</div>
+      <span class="pill">${I.spark} ${LOOKS[S.look].pill}</span>
+      <div class="line">${S.lockShowMe ? LOOKS[S.look].line : "Something warm for Neha's sangeet, over a saree you own."}</div>
       <div class="row">
         <button class="see" data-act="unlock">See it on me ${I.up}</button>
-        <div class="dots" aria-label="Look 1 of 3"><span class="on"></span><span></span><span></span></div>
+        <div class="dots" role="group" aria-label="Look ${S.look + 1} of ${LOOKS.length}">${LOOKS.map((_, i) => `<button data-look="${i}" class="${i === S.look ? "on" : ""}" aria-label="Look ${i + 1}" aria-pressed="${i === S.look}"></button>`).join("")}</div>
       </div>
-      <div class="swipe">Swipe up to unlock</div>
+      <div class="swipe">Swipe sideways for ${LOOKS.length - 1} more looks</div>
     </div>
     <div class="unlock" id="unl"><div>${I.finger}<span>Unlocking…</span></div></div>`;
 
@@ -140,6 +156,9 @@
         <div class="th">${jacketOnly()}</div>
         <div style="min-width:0"><span class="new">The one new piece</span><div style="font-weight:700;margin-top:4px">${JACKET.name}</div><div class="t-mut" style="font-size:13px">Goes with all 3 of your sarees</div></div>
         <div class="price">${rupee(JACKET.price)}</div>
+      </div>
+      <div class="chips" role="group" aria-label="Jacket colour">
+        ${Object.entries(COLOURS).map(([k, c]) => `<button class="chip" aria-pressed="${k === S.jacket}" data-jacket="${k}"><span class="sw" style="background:${c.g[1]};--b:#D9AE57"></span>${c.name}</button>`).join("")}
       </div>
       <p class="t-mut" style="font-size:13.5px;margin:0">Picked because the evening will be cold, and a cardigan would hide the ${s.short} border.</p>
       <div class="fb" role="group" aria-label="Feedback">
@@ -195,7 +214,7 @@
     <div class="body">
       <div class="card prod">
         <div class="th">${jacketOnly()}</div>
-        <div style="min-width:0"><div style="font-weight:700">${JACKET.name}</div><div class="t-mut" style="font-size:13px">${JACKET.maker} · Navy · Size ${S.size}</div></div>
+        <div style="min-width:0"><div style="font-weight:700">${JACKET.name}</div><div class="t-mut" style="font-size:13px">${JACKET.maker} · ${COLOURS[S.jacket].name} · Size ${S.size}</div></div>
         <div class="price">${rupee(JACKET.price)}</div>
       </div>
       <div class="deliv">${I.truck}<span>Arrives tomorrow, Fri 27 Nov. That's a day before the sangeet.</span></div>
@@ -273,11 +292,13 @@
   }
 
   screen.addEventListener("click", e => {
-    const el = e.target.closest("[data-go],[data-act],[data-saree],[data-size],[data-sheet],[data-fb],#scrim");
+    const el = e.target.closest("[data-go],[data-act],[data-saree],[data-jacket],[data-look],[data-size],[data-sheet],[data-fb],#scrim");
     if (!el) return;
     if (el.id === "scrim") return closeSheet();
     if (el.dataset.go) return go(el.dataset.go);
     if (el.dataset.sheet) return openSheet(el.dataset.sheet);
+    if (el.dataset.look) { setLook(+el.dataset.look); return render("lock"); }
+    if (el.dataset.jacket) { S.jacket = el.dataset.jacket; return render("look"); }
     if (el.dataset.saree) { S.saree = +el.dataset.saree; return render("look"); }
     if (el.dataset.size) { S.size = el.dataset.size; return render("fit"); }
     if (el.dataset.fb) { S.fb = S.fb === el.dataset.fb ? null : el.dataset.fb; render("look"); if (S.fb) toast(S.fb === "more" ? "Noted. More jackets over sarees." : "Noted. We'll ask what didn't work next time."); return; }
@@ -325,10 +346,22 @@
   });
   function syncSteps() {
     ol.querySelectorAll("[data-step]").forEach(b => b.setAttribute("aria-current", b.dataset.step === S.view));
-    const h = { lock: "Tap “See it on me” to start.", look: "Try her other sarees, or open “Your photo”.", fit: "Change the size to see the fit note change.", ask: "Send it to Riya and wait for her reply.", pay: "Tap Pay to finish.", done: "That's the whole flow." };
+    const h = { lock: "Swipe the lock screen or tap the dots for more looks, then tap “See it on me”.", look: "Try her other sarees, or open “Your photo”.", fit: "Change the size to see the fit note change.", ask: "Send it to Riya and wait for her reply.", pay: "Tap Pay to finish.", done: "That's the whole flow." };
     document.getElementById("hint").textContent = h[S.view];
   }
-  function reset() { Object.assign(S, { saree: 0, size: "L", sent: false, replied: false, fb: null }); go("lock"); }
+  function reset() { Object.assign(S, { size: "L", sent: false, replied: false, fb: null }); setLook(0); go("lock"); }
+
+  // Sideways swipe (or arrow keys) on the lock screen moves between looks
+  let sx = null;
+  screen.addEventListener("pointerdown", e => { if (S.view === "lock" && !e.target.closest("button")) sx = e.clientX; });
+  screen.addEventListener("pointerup", e => {
+    if (sx === null) return; const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { setLook(S.look + (dx < 0 ? 1 : -1)); render("lock"); }
+  });
+  document.addEventListener("keydown", e => {
+    if (S.view !== "lock" || !document.getElementById("phone").contains(document.activeElement)) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { setLook(S.look + (e.key === "ArrowRight" ? 1 : -1)); render("lock"); }
+  });
   document.getElementById("reset").addEventListener("click", reset);
 
   // ---------- Scale phone to fit narrow screens ----------
