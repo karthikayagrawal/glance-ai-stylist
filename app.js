@@ -38,7 +38,14 @@
         <path d="M80 252 L97 257 M220 252 L203 257" stroke="#D9AE57" stroke-width="3" fill="none"/>
       </g>`;
   }
+  // Generated photos of her: one per saree × jacket colour (AI-generated stand-ins for looks made from her own photo)
   function figure(sareeIdx, opts) {
+    const o = opts || {};
+    const sr = SAREES[sareeIdx], c = COLOURS[S.jacket].name.toLowerCase();
+    const pos = o.top ? "50% 14%" : "50% 30%";
+    return `<img class="ph-img" src="img/${sr.id}-${S.jacket}.jpg" style="object-position:${pos}" alt="Sunita in her ${sr.name.toLowerCase()} saree with the ${c} velvet jacket" draggable="false">`;
+  }
+  function figureSvg(sareeIdx, opts) {
     const o = Object.assign({ jacket: true, bg: "dusk", showFace: true, sky: 0 }, opts || {});
     const s = SAREES[sareeIdx];
     const uid = "g" + Math.random().toString(36).slice(2, 7);
@@ -87,7 +94,10 @@
       <path d="M82 258 L95 258 M205 258 L218 258" stroke="#D9AE57" stroke-width="3"/>
     </svg>`;
   }
-  function jacketOnly(bg) {
+  function jacketOnly() {
+    return `<img class="ph-img" src="img/jacket-${S.jacket}.jpg" alt="${COLOURS[S.jacket].name} velvet jacket, product photo" draggable="false">`;
+  }
+  function jacketOnlySvg(bg) {
     return `<svg viewBox="60 120 180 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${COLOURS[S.jacket].name} velvet jacket">
       <defs>${velDefs()}</defs>
       ${bg ? `<rect x="60" y="120" width="180" height="160" fill="${bg}"/>` : ""}
@@ -95,6 +105,7 @@
   }
   function lockArt() {
     if (S.lockShowMe) return figure(S.saree, { bg: "dusk", sky: 150 });
+    return `<div style="position:absolute;inset:0;background:#2A2030;display:grid;place-items:center"><img src="img/jacket-${S.jacket}.jpg" alt="Outfit only: the ${COLOURS[S.jacket].name.toLowerCase()} velvet jacket" style="width:78%;border-radius:20px;margin-top:-40px"></div>`;
     return `<svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outfit only: saree and jacket laid flat">
       <defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A45"/><stop offset="1" stop-color="#1B1424"/></linearGradient>
       ${velDefs()}</defs>
@@ -183,10 +194,10 @@
         <div class="fitrow"><span class="dot" style="background:#C08A2A"></span><div><b>Sleeves are 1 inch longer</b><div class="t-mut" style="font-size:13.5px">than in the picture. They'll reach your wrist bone.</div></div></div>
         <div class="fitrow"><span class="dot" style="background:#2F6B4F"></span><div><b>Length</b><div class="t-mut" style="font-size:13.5px">Ends at the waist, so the pleats stay visible.</div></div></div>
       </div>
-      <div class="honest"><b>We don't retouch you.</b><span class="t-mut" style="font-size:13.5px">Your look is drawn at your real measurements. Velvet looks a shade darker indoors than on screen.</span></div>
+      <div class="honest"><b>We don't retouch you.</b><span class="t-mut" style="font-size:13.5px">Your look is made at your real measurements. Velvet looks a shade darker indoors than on screen.</span></div>
       <div class="compare">
         <figure>${figure(S.saree, { bg: "soft", sky: 10, top: true })}<figcaption>Front</figcaption></figure>
-        <figure style="background:#EFE6E9">${jacketOnly("#EFE6E9")}<figcaption>Actual jacket</figcaption></figure>
+        <figure style="background:#EFE6E9">${jacketOnly()}<figcaption>Actual jacket</figcaption></figure>
       </div>
       <button class="lnk" data-sheet="wrong" style="align-self:center">Doesn't look like me?</button>
     </div>
