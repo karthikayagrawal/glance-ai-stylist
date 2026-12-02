@@ -221,7 +221,7 @@
       : S.sent ? `<button class="btn" disabled style="opacity:.55;cursor:default">Waiting for Riya…</button>`
       : `<button class="btn" data-act="send">${I.send} Send to Riya</button>`}</div>`;
 
-  V.pay = () => `${sbar()}${appbar("Checkout", S.replied ? "ask" : "fit")}
+  V.pay = () => `${sbar()}${appbar("Checkout · Kaarigar Studio", S.replied ? "ask" : "fit")}
     <div class="body">
       <div class="card prod">
         <div class="th">${jacketOnly()}</div>
@@ -229,6 +229,7 @@
         <div class="price">${rupee(JACKET.price)}</div>
       </div>
       <div class="deliv">${I.truck}<span>Arrives tomorrow, Fri 27 Nov. That's a day before the sangeet.</span></div>
+      <p class="t-mut" style="font-size:13px;margin:0">Sold and shipped by Kaarigar Studio. Your order goes to them, and Glance doesn't keep your payment details.</p>
       <dl class="kv card" style="margin:0">
         <dt>Deliver to</dt><dd>Home · C-14, Vaishali Nagar</dd>
         <dt>Returns</dt><dd>Free pickup if it doesn't fit</dd>
